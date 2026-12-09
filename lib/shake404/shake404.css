@@ -1,0 +1,436 @@
+.s404 * {
+  box-sizing: border-box;
+}
+.s404 {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow: hidden;
+  background: #15171c;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  --bg: #eef3f1;
+  --ink: #0e2a31;
+  --muted: #4c666b;
+  --accent: #0f6c7d;
+  --accent-ink: #fff;
+  --head: system-ui, sans-serif;
+  --text: system-ui, sans-serif;
+}
+.s404 button {
+  font: inherit;
+}
+
+.s404 .wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------- the window */
+
+.s404 .win {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.22),
+    0 24px 70px rgba(0, 0, 0, 0.45),
+    0 4px 14px rgba(0, 0, 0, 0.2);
+  will-change: transform;
+}
+.s404 .chrome {
+  flex: 0 0 74px;
+  background: #e4e5e9;
+  color: #2a2c31;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  touch-action: none;
+}
+.s404 .chrome.grabbing {
+  cursor: grabbing;
+}
+.s404.dark .chrome {
+  background: #1d1f26;
+  color: #cfd3dc;
+}
+.s404 .tabs {
+  height: 36px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 6px 0 10px;
+}
+.s404 .tab {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  max-width: 240px;
+  border-radius: 9px 9px 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.s404 .fav {
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  background: var(--accent);
+  flex: none;
+}
+.s404 .win-btns {
+  margin-left: auto;
+  align-self: center;
+  display: flex;
+  gap: 2px;
+}
+.s404 .wb {
+  position: relative;
+  width: 36px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.s404 .wb:hover {
+  background: rgba(127, 127, 127, 0.18);
+}
+.s404 .wb.close:hover {
+  background: #d93f4a;
+  color: #fff;
+}
+.s404 .wb::before,
+.s404 .wb::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+.s404 .wb.min::before {
+  width: 10px;
+  height: 1.5px;
+  background: currentColor;
+}
+.s404 .wb.max::before {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 1.5px;
+}
+.s404 .wb.close::before,
+.s404 .wb.close::after {
+  width: 12px;
+  height: 1.5px;
+  background: currentColor;
+  rotate: 45deg;
+}
+.s404 .wb.close::after {
+  rotate: -45deg;
+}
+.s404 .toolbar {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px 0 8px;
+  background: var(--bg);
+  border-bottom: 1px solid rgba(127, 127, 127, 0.2);
+  color: var(--muted);
+}
+.s404 .tb {
+  width: 26px;
+  text-align: center;
+  font-size: 17px;
+  opacity: 0.7;
+}
+.s404 .addr {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  margin-left: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 13px;
+  background: rgba(127, 127, 127, 0.13);
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.s404 .addr .host {
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------- the page */
+
+.s404 .stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  touch-action: none;
+}
+.s404 .stage.holding {
+  cursor: grabbing;
+}
+.s404 .page {
+  position: absolute;
+  inset: 0;
+  padding: 0 clamp(18px, 3.6vw, 44px);
+  font-family: var(--text);
+}
+.s404 .site-nav {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+}
+.s404 .brand {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.s404 .links {
+  display: flex;
+  gap: 22px;
+}
+.s404 .links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.s404 .links a:hover,
+.s404 .links a:focus-visible {
+  color: var(--ink);
+}
+.s404 .menu-btn {
+  display: none;
+  margin-left: auto;
+  padding: 7px 14px;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+}
+.s404 .hero {
+  max-width: 660px;
+  padding-top: clamp(0px, 1.6vh, 22px);
+}
+.s404 .eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.s404 .title {
+  margin: 0 0 12px;
+  font-family: var(--head);
+  font-size: clamp(28px, 4.1vw, 52px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.s404 .lede {
+  margin: 0 0 18px;
+  max-width: 56ch;
+  font-size: clamp(14px, 1.3vw, 16.5px);
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.s404 .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.s404 .cta {
+  padding: 11px 19px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.s404 .cta:hover {
+  filter: brightness(1.08);
+}
+.s404 .hint {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.s404 :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.s404 .gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------- controls */
+
+.s404 .panel {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  width: 196px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(18, 20, 26, 0.84);
+  color: #f2f3f6;
+  font-size: 13px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+.s404 .panel-title {
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+.s404 .scenes,
+.s404 .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.s404 .row {
+  margin-top: 10px;
+}
+.s404 .panel button {
+  padding: 8px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.s404 .panel button:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+.s404 .panel button[aria-pressed='true'] {
+  background: #f2f3f6;
+  color: #14161b;
+  border-color: #f2f3f6;
+}
+.s404 .panel .motion {
+  width: 100%;
+  margin-top: 10px;
+}
+.s404 .stats {
+  margin-top: 10px;
+  font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  opacity: 0.75;
+}
+
+/* ------------------------------------------------------------- phone: the page fills the screen */
+
+.s404.phone .wallpaper,
+.s404.phone .chrome {
+  display: none;
+}
+.s404.phone .win {
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none !important;
+}
+.s404.phone .page {
+  padding: env(safe-area-inset-top) 18px 0;
+}
+.s404.phone .site-nav {
+  height: 52px;
+}
+.s404.phone .links {
+  display: none;
+}
+.s404.phone .menu-btn {
+  display: inline-flex;
+}
+.s404.phone .title {
+  font-size: clamp(26px, 8vw, 36px);
+}
+.s404.phone .lede {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.s404.phone .hint {
+  display: none;
+}
+.s404.phone .panel {
+  left: 10px;
+  right: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  width: auto;
+  transform: translateY(calc(100% + 30px));
+  transition: transform 0.25s ease;
+}
+.s404.phone .panel.open {
+  transform: none;
+}
+
+@media (max-width: 760px) {
+  .s404 .links {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s404.phone .panel {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------- no JS / no WebGL2: a plain 404 */
+
+.s404-fallback {
+  max-width: 560px;
+  margin: 18vh auto 0;
+  padding: 0 24px;
+  color: #e8eaee;
+  font-family: system-ui, sans-serif;
+}
+.s404-fallback h1 {
+  font-size: 40px;
+  margin: 0 0 12px;
+}
+.s404-fallback a {
+  color: #8fd3e0;
+}
+.s404:not(.s404-failed):not(:empty) + .s404-fallback {
+  display: none;
+}
+.s404.s404-failed,
+.s404:empty {
+  display: none;
+}
