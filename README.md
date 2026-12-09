@@ -11,7 +11,7 @@ page for Next.js, with every pixel drawn in code.
 [![GitHub stars](https://img.shields.io/github/stars/SShehan716/shake-404?style=flat-square)](https://github.com/SShehan716/shake-404/stargazers)
 
 <a href="https://sshehan716.github.io/shake-404/this-page-does-not-exist">
-  <img src="docs/media/sea.gif" alt="The sea scene: the browser window is shaken, the water sloshes up the walls and splashes over the page, and the glass 404 digits tumble" width="800">
+  <img src="docs/media/sea.gif" alt="The sea scene: the browser window is shaken, the water sloshes up the walls and splashes over the page, and the glass 404 digits tumble" width="640">
 </a>
 
 **[Try it live](https://sshehan716.github.io/shake-404/this-page-does-not-exist)**:
