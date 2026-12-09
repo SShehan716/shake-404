@@ -23,6 +23,7 @@ export class Sand {
   readonly R: number;
   readonly packed: Float32Array;
   private readonly tmp: Float32Array;
+  private readonly tmpQ: Float32Array;
 
   constructor(
     readonly x0: number,
@@ -37,6 +38,7 @@ export class Sand {
     this.h = new Float32Array(this.M);
     this.q = new Float32Array(this.M + 1);
     this.tmp = new Float32Array(this.M);
+    this.tmpQ = new Float32Array(this.M + 1);
     const H = floorY - topY;
     for (let i = 0; i < this.M; i++) {
       const t = i / (this.M - 1);
@@ -71,11 +73,28 @@ export class Sand {
     const g = clamp(gy, 0.25 * G, 2 * G);
     const mu = 0.62 * (1 - 0.92 * f);
     const { h, q, M, dx } = this;
-    const sub = 2;
+    // Explicit shallow flow is only stable while a surface wave crosses less than one
+    // column per substep (CFL). A hard shake heaps the sand on one side, and the deep
+    // heap's fast waves then ring the grid into a saw-tooth: substep to keep CFL < 0.4.
+    let hmax = 0;
+    let umax = 0;
+    for (let i = 0; i < M; i++) if (h[i] > hmax) hmax = h[i];
+    for (let i = 1; i < M; i++) umax = Math.max(umax, Math.abs(q[i]) / Math.max(4, 0.5 * (h[i - 1] + h[i])));
+    const c = Math.sqrt(g * hmax) + umax;
+    const sub = clamp(Math.ceil((c * dt) / (0.4 * dx)), 2, 12);
     const st = dt / sub;
     const keep = 1 - st * (1.5 + 5 * (1 - f));
+    // Fluidized grains are still very dissipative: a little flux viscosity damps the
+    // two-column mode that the staggered grid cannot carry.
+    const nu = 0.18 * f;
+    const cap = this.floorY - this.topY - 6;
+    const qs = this.tmpQ;
     let act = 0;
     for (let s = 0; s < sub; s++) {
+      if (nu > 0) {
+        qs.set(q);
+        for (let i = 2; i < M - 1; i++) q[i] = qs[i] + nu * (qs[i - 1] - 2 * qs[i] + qs[i + 1]);
+      }
       for (let i = 1; i < M; i++) {
         const ha = 0.5 * (h[i - 1] + h[i]);
         if (ha < 0.5) {
@@ -94,8 +113,10 @@ export class Sand {
       }
       for (let i = 1; i < M; i++) {
         let F = (q[i] * st) / dx;
-        if (F > 0) F = Math.min(F, h[i - 1] * 0.45);
-        else F = Math.max(F, -h[i] * 0.45);
+        // a column can't give more than it has, or fill above the tank
+        if (F > 0) F = Math.min(F, h[i - 1] * 0.45, Math.max(0, cap - h[i]));
+        else F = Math.max(F, -h[i] * 0.45, -Math.max(0, cap - h[i - 1]));
+        if (F === 0) q[i] = 0;
         h[i - 1] -= F;
         h[i] += F;
         const a = Math.abs(q[i]) / Math.max(4, 0.5 * (h[i - 1] + h[i]));

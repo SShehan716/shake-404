@@ -107,7 +107,8 @@ export class Rail {
     this.link(H, SR, 1);
     this.link(SL, SR, 1);
     this.hooks.push(H);
-    this.hookHalf.push(Math.max(barHalf * 1.15, w * 0.3));
+    // half the visible width (felt digits have padding round the glyph, garments little)
+    this.hookHalf.push(Math.max(barHalf * 1.15, w * (mode === 'clips' ? 0.31 : 0.45)));
 
     const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
     const cw = canvas.width;
@@ -334,18 +335,28 @@ export class Rail {
       }
     }
 
-    // hooks keep their spacing (garments squash, so a bit under their width) …
+    // hooks keep their spacing: garments hang flat side by side and can't pass through
+    // each other, so neighbours stay (almost) a full width apart. A few sweeps settle a
+    // whole bunch pushed to one end; if the rail is too short they share what there is.
     const order = this.hooks.map((_, i) => i).sort((a, b) => px[this.hooks[a]] - px[this.hooks[b]]);
-    for (let k = 1; k < order.length; k++) {
-      const ia = order[k - 1];
-      const ib = order[k];
-      const a = this.hooks[ia];
-      const b = this.hooks[ib];
-      const gap = (this.hookHalf[ia] + this.hookHalf[ib]) * 0.55 - (px[b] - px[a]);
-      if (gap > 0) {
-        px[a] -= gap / 2;
-        px[b] += gap / 2;
+    const lo = this.x0 + 24;
+    const hi = this.x1 - 24;
+    let need = 0;
+    for (let k = 1; k < order.length; k++) need += this.hookHalf[order[k - 1]] + this.hookHalf[order[k]];
+    const fit = need > 0 ? Math.min(0.92, (hi - lo) / need) : 0.92;
+    for (let sweep = 0; sweep < 4; sweep++) {
+      for (let k = 1; k < order.length; k++) {
+        const ia = order[k - 1];
+        const ib = order[k];
+        const a = this.hooks[ia];
+        const b = this.hooks[ib];
+        const gap = (this.hookHalf[ia] + this.hookHalf[ib]) * fit - (px[b] - px[a]);
+        if (gap > 0) {
+          px[a] -= gap / 2;
+          px[b] += gap / 2;
+        }
       }
+      for (const hk of this.hooks) px[hk] = clamp(px[hk], lo, hi);
     }
     // … and Coulomb friction on the rail: a hook only slides when the jolt beats μ·g
     const stick = 0.3 * gy * dt2;
