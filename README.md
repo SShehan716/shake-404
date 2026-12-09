@@ -1,12 +1,31 @@
 # Shake 404
 
-A 404 page you can shake, as a drop-in Next.js `not-found` page. The page sits
-in a browser window on a desktop, and the bottom of the page is a glass tank.
-Drag or shake the window and what's in the tank reacts to the real motion. Water
-sheets up the walls, curls over and splashes onto the page. Sand slides and turns
-fluid. Clothes swing on their hangers. Pick the 3D "404" out and throw it back.
+**A 404 page you can shake.** Grab the browser window and slosh real particle
+water, pour fluidized sand or swing clothes on a rail. A drop-in `not-found`
+page for Next.js, with every pixel drawn in code.
 
-**Live demo:** https://sshehan716.github.io/shake-404/
+[![Live demo](https://img.shields.io/badge/demo-live-62d6d8?style=flat-square)](https://sshehan716.github.io/shake-404/this-page-does-not-exist)
+[![MIT License](https://img.shields.io/github/license/SShehan716/shake-404?style=flat-square)](LICENSE)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-000?style=flat-square&logo=nextdotjs)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
+[![GitHub stars](https://img.shields.io/github/stars/SShehan716/shake-404?style=flat-square)](https://github.com/SShehan716/shake-404/stargazers)
+
+<a href="https://sshehan716.github.io/shake-404/this-page-does-not-exist">
+  <img src="docs/media/sea.gif" alt="The sea scene: the browser window is shaken, the water sloshes up the walls and splashes over the page, and the glass 404 digits tumble" width="800">
+</a>
+
+**[Try it live](https://sshehan716.github.io/shake-404/this-page-does-not-exist)**:
+drag the window by its title bar, or press **Shake**. Every URL on that site that
+doesn't exist shows this page.
+
+## Four scenes
+
+The sea is the one above. The other three:
+
+| Desert | Town | Shop |
+| --- | --- | --- |
+| <img src="docs/media/desert.gif" alt="Desert scene: shaking makes the sand flow like water and the sandstone digits tumble out" width="280"> | <img src="docs/media/town.gif" alt="Town scene: a flooded street at night with neon digit signs bobbing in the wave" width="280"> | <img src="docs/media/shop.gif" alt="Shop scene: felt 404 digits and garments swing and slide on a clothes rail" width="280"> |
+| [`?scene=desert`](https://sshehan716.github.io/shake-404/lost?scene=desert) | [`?scene=town`](https://sshehan716.github.io/shake-404/lost?scene=town) | [`?scene=shop`](https://sshehan716.github.io/shake-404/lost?scene=shop) |
 
 | Scene | What's in the tank | What to try |
 | --- | --- | --- |
@@ -19,6 +38,35 @@ On a phone the page fills the screen and the phone is the window: tilt it and th
 water stays level, shake it and everything moves. (On iPhone, Safari asks for
 motion access on the first tap.)
 
+## Why use it
+
+- **Real physics, not keyframes.** FLIP particle water, granular sand and 3D
+  Verlet cloth all react to how the window actually moves.
+- **Small.** The engine is about 38 KB gzipped, with no images, fonts or
+  libraries. Inside a Next.js app it adds only that.
+- **Light on the machine.** About 2 ms of CPU per frame while the water moves.
+  The loop slows down or stops completely when nothing is moving.
+- **Drop-in.** One component, CSS scoped under `.s404`, and full cleanup on
+  unmount. Without WebGL2 or JavaScript it falls back to a plain 404.
+
+## Add it to your Next.js app
+
+In an App Router project with the default `@/*` import alias (what
+`create-next-app` sets up). If your project keeps its code in `src/`, run this
+from inside `src/`:
+
+```bash
+git clone --depth 1 https://github.com/SShehan716/shake-404 /tmp/shake-404
+mkdir -p components lib
+cp -r /tmp/shake-404/lib/shake404 lib/
+cp /tmp/shake-404/components/Shake404.tsx components/
+cp /tmp/shake-404/app/not-found.tsx app/
+```
+
+That's all. Next.js renders `app/not-found.tsx` for every URL that doesn't match
+a route. To use it somewhere else, render `<Shake404 home="/" />`; `home` is where
+its links go.
+
 ## Run
 
 ```bash
@@ -29,11 +77,7 @@ npm run build      # static site in out/, including out/404.html
 
 Serve `out/` with any static server that returns `404.html` for missing paths.
 
-## Use it in your Next.js site
-
-Copy `components/Shake404.tsx`, `lib/shake404/` and `app/not-found.tsx` into your
-App Router project. Next.js then renders it for every URL that doesn't match a
-route. `Shake404` takes `home` (default `/`) for where its links go.
+## Deploying
 
 - **Server-rendered app:** you don't need `output: 'export'` from
   `next.config.ts`.
@@ -48,9 +92,10 @@ route. `Shake404` takes `home` (default `/`) for where its links go.
 
 `.github/workflows/pages.yml` publishes the demo to GitHub Pages on every push to
 `main`. It sets `NEXT_BASE_PATH=/<repo>` because project sites live under
-`/<repo>/`. Remove that for a `<user>.github.io` site or a custom domain.
+`/<repo>/`. Remove that for a `<user>.github.io` site or a custom domain. It also
+sets `SITE_URL`, which turns on the link-preview image (`public/og.png`).
 
-### URL options
+## URL options
 
 | Option | Effect |
 | --- | --- |
@@ -94,14 +139,17 @@ is `g − a_window`.
   - **Town:** lit acrylic signs with metal returns and a glow
 - **Sand** (`sim/sand.ts`) is a depth-averaged granular flow. Gravity drives the
   flux from column to column and Coulomb friction holds it, so slopes settle at the
-  angle of repose (about 32°) and avalanche above it.
+  angle of repose (about 32°) and avalanche above it. The step is divided so a
+  surface wave never crosses more than 0.4 of a column per substep, which keeps a
+  heaped-up side from ringing into spikes.
   - Shaking fluidizes it, starting at about 0.3 g and fully at about 1.2 g.
   - Buried digits get extra upward pressure while the sand is fluid. That's a simple
     model of granular segregation (the Brazil-nut effect).
 - **Cloth** (`sim/cloth.ts`) is 3D position-based (Verlet) cloth with stretch,
   shear and bending links. Each triangle feels air drag along its normal. Folds come
   from real buckling out of the picture plane, shaded from the cloth's normals.
-  Hangers slide along the rail with static friction.
+  Hangers slide along the rail with static friction and keep their garments'
+  width apart, so a hard shake bunches them up without stacking them.
 - **Art** is drawn in code: no images, fonts or other files.
 
 ### Cost
@@ -137,6 +185,14 @@ Measured in Chrome on the development Mac (Apple silicon), at 1.5× render scale
 Inspired by [Lost at Sea](https://github.com/souranyp-stack/lost-at-sea), a
 sinking 404 page. No code, images or text from it are used here: this is a
 separate implementation with its own physics, scenes and look.
+
+## Contributing
+
+Issues and pull requests are welcome: new scenes, phone testing reports and
+performance numbers from other machines are especially useful. Run
+`npm run typecheck && npm run build` before opening a pull request.
+
+If this made you smile, a star helps other developers find it.
 
 ## License
 
