@@ -24,7 +24,7 @@ The sea is the one above. The other three:
 
 | Desert | Town | Shop |
 | --- | --- | --- |
-| <img src="docs/media/desert.gif" alt="Desert scene: shaking makes the sand flow like water and the sandstone digits tumble out" width="280"> | <img src="docs/media/town.gif" alt="Town scene: a flooded street at night with neon digit signs bobbing in the wave" width="280"> | <img src="docs/media/shop.gif" alt="Shop scene: felt 404 digits and garments swing and slide on a clothes rail" width="280"> |
+| <img src="docs/media/desert.gif" alt="Desert scene: shaking makes the sand flow like water and the sandstone digits tumble out" width="250"> | <img src="docs/media/town.gif" alt="Town scene: a flooded street at night with neon digit signs bobbing in the wave" width="250"> | <img src="docs/media/shop.gif" alt="Shop scene: felt 404 digits and garments swing and slide on a clothes rail" width="250"> |
 | [`?scene=desert`](https://sshehan716.github.io/shake-404/lost?scene=desert) | [`?scene=town`](https://sshehan716.github.io/shake-404/lost?scene=town) | [`?scene=shop`](https://sshehan716.github.io/shake-404/lost?scene=shop) |
 
 | Scene | What's in the tank | What to try |
